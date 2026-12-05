@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -8,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Eulenbaby &amp; der Geschenke-Regen – Kaldenkirchen</title>
 <style>
+  /* CSS-Variablen für sichere Displayränder (Notch / Home-Leiste) */
   :root {
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-right: env(safe-area-inset-right, 0px);
@@ -96,8 +98,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: calc(var(--safe-top) + 18px) calc(var(--safe-right) + 18px) calc(var(--safe-bottom) + 22px) calc(var(--safe-left) + 18px);
-    background: radial-gradient(circle at 50% 26%, rgba(25, 52, 96, 0.95), rgba(7, 15, 30, 0.98));
+    padding: calc(var(--safe-top) + 16px) calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 20px) calc(var(--safe-left) + 16px);
+    background: radial-gradient(circle at 50% 24%, rgba(25, 52, 96, 0.96), rgba(7, 15, 30, 0.99));
     text-align: center;
     overflow-y: auto;
   }
@@ -106,12 +108,12 @@
     pointer-events: none;
   }
   .avatar-ring {
-    width: 124px;
-    height: 124px;
+    width: 112px;
+    height: 112px;
     border-radius: 50%;
     padding: 4px;
     background: linear-gradient(135deg, #ffd86b, #e13b47, #ffd86b);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     flex-shrink: 0;
   }
   .avatar-ring canvas {
@@ -121,7 +123,7 @@
     display: block;
   }
   h1 {
-    font-size: clamp(22px, 6.2vw, 31px);
+    font-size: clamp(21px, 6vw, 30px);
     line-height: 1.15;
     font-weight: 800;
     margin-bottom: 8px;
@@ -131,7 +133,7 @@
     font-size: clamp(13px, 3.5vw, 15px);
     line-height: 1.42;
     color: rgba(235, 244, 255, 0.9);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .legend-grid {
     display: grid;
@@ -139,7 +141,7 @@
     gap: 8px;
     width: 100%;
     max-width: 390px;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     text-align: left;
   }
   .legend-item {
@@ -151,28 +153,130 @@
     line-height: 1.3;
   }
   .primary-btn {
-    padding: 14px 32px;
+    padding: 13px 30px;
     border-radius: 999px;
     border: none;
     background: linear-gradient(180deg, #ff5864, #c92232);
     color: #fff;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
     cursor: pointer;
-    min-width: 210px;
+    min-width: 200px;
   }
   .primary-btn:active {
     transform: scale(0.96);
+  }
+  .secondary-btn {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
   }
   .stats-box {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 16px;
-    padding: 14px 20px;
-    margin-bottom: 18px;
-    min-width: 230px;
-    font-size: 15px;
-    line-height: 1.65;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    width: 100%;
+    max-width: 340px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .name-box {
+    background: rgba(255, 216, 107, 0.14);
+    border: 1px solid rgba(255, 216, 107, 0.55);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    width: 100%;
+    max-width: 340px;
+  }
+  .name-box.hidden {
+    display: none;
+  }
+  .name-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffe58f;
+    margin-bottom: 8px;
+  }
+  .name-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+  }
+  #playerNameInput {
+    width: 125px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(7, 15, 30, 0.92);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .leaderboard-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    width: 100%;
+    max-width: 350px;
+    text-align: left;
+  }
+  .leaderboard-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffe58f;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .hs-list {
+    list-style: none;
+    max-height: 175px;
+    overflow-y: auto;
+    font-size: 13px;
+  }
+  .hs-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .hs-row:last-child {
+    border-bottom: none;
+  }
+  .hs-row.highlight {
+    background: rgba(255, 216, 107, 0.2);
+    border-radius: 7px;
+    font-weight: 800;
+    color: #fff3b0;
+  }
+  .hs-rank {
+    width: 28px;
+    font-weight: 700;
+    color: #ffd86b;
+  }
+  .hs-name {
+    flex: 1;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+  .hs-pts {
+    font-weight: 800;
   }
   #touch-controls {
     position: absolute;
@@ -205,8 +309,10 @@
 </head>
 <body>
 <div id="game-wrap">
+  <!-- Haupt-Spielfläche -->
   <canvas id="gameCanvas"></canvas>
 
+  <!-- Obere Anzeigeleiste -->
   <div id="hud">
     <div class="hud-pill">⭐ <span id="scoreVal">0</span></div>
     <div class="hud-pill" id="livesVal">🎁🎁🎁</div>
@@ -217,11 +323,13 @@
     </div>
   </div>
 
+  <!-- Touch-Tasten für Links/Rechts auf Mobilgeräten -->
   <div id="touch-controls">
     <button type="button" class="thumb-btn" id="btnLeft" aria-label="Nach links">◀</button>
     <button type="button" class="thumb-btn" id="btnRight" aria-label="Nach rechts">▶</button>
   </div>
 
+  <!-- Startmenü -->
   <div id="startOverlay" class="overlay">
     <div class="avatar-ring">
       <canvas id="avatarCanvas" width="240" height="240"></canvas>
@@ -231,23 +339,43 @@
       Fange im winterlichen Ortskern von Nettetal-Kaldenkirchen so viele Geschenke wie möglich! Erst bei <strong>3 verpassten Geschenken</strong> endet das Spiel.
     </p>
     <div class="legend-grid">
-      <div class="legend-item">🎁 <strong>Geschenk:</strong> +10 Punkte (3 verpasste = Ende)</div>
+      <div class="legend-item">🎁 <strong>Geschenk:</strong> +10 Pkt. · Zuckerstange +15 · Stern +20</div>
       <div class="legend-item">✨ <strong>Goldpaket:</strong> +30 Punkte vom Schlitten</div>
-      <div class="legend-item">🦉 <strong>Kleines Eulenbaby:</strong> Stößt Geschenke an &amp; sieht Sterne</div>
-      <div class="legend-item">🎤 <strong>Roland Kaiser:</strong> Sprechblasen-Hits &amp; Ablenkung</div>
+      <div class="legend-item">🦉 <strong>Kleines Eulenbaby:</strong> Stößt Geschenke an &amp; bringt Sterne</div>
+      <div class="legend-item">🎤 <strong>Roland Kaiser:</strong> Sprechblasen-Hits &amp; verträumter Gang</div>
+    </div>
+    <div class="leaderboard-box">
+      <div class="leaderboard-title">🏆 Top 10 Highscores</div>
+      <ul class="hs-list" id="startHighscoreList"></ul>
     </div>
     <button type="button" class="primary-btn" id="startBtn">Jetzt spielen</button>
   </div>
 
+  <!-- Pausenmenü -->
   <div id="pauseOverlay" class="overlay hidden">
     <h1>Pause</h1>
     <p class="subtitle">Kurze Verschnaufpause auf dem Kirchplatz von Kaldenkirchen.</p>
     <button type="button" class="primary-btn" id="resumeBtn">Weiterspielen</button>
   </div>
 
+  <!-- Game-Over-Bildschirm mit Top-10-Namenseingabe -->
   <div id="gameOverOverlay" class="overlay hidden">
     <h1>3 Geschenke verpasst!</h1>
     <div class="stats-box" id="finalStats"></div>
+
+    <div id="nameEntryBox" class="name-box hidden">
+      <div class="name-label">🎉 Neuer Top-10 Highscore! Name (max. 4 Zeichen):</div>
+      <div class="name-row">
+        <input type="text" id="playerNameInput" maxlength="4" placeholder="EULE" autocomplete="off" autocapitalize="characters" />
+        <button type="button" class="secondary-btn" id="saveNameBtn">Speichern</button>
+      </div>
+    </div>
+
+    <div class="leaderboard-box">
+      <div class="leaderboard-title">🏆 Top 10 Highscores</div>
+      <ul class="hs-list" id="endHighscoreList"></ul>
+    </div>
+
     <button type="button" class="primary-btn" id="restartBtn">Nochmal spielen</button>
   </div>
 </div>
@@ -261,6 +389,7 @@
   const avatarCanvas = document.getElementById("avatarCanvas");
   const avatarCtx = avatarCanvas.getContext("2d");
 
+  // Offscreen-Cache für die statische Ortskulisse von Kaldenkirchen
   const bgCache = document.createElement("canvas");
   const bgCtx = bgCache.getContext("2d", { alpha: false });
 
@@ -273,11 +402,18 @@
   const pauseOverlay = document.getElementById("pauseOverlay");
   const gameOverOverlay = document.getElementById("gameOverOverlay");
   const finalStatsEl = document.getElementById("finalStats");
+  const nameEntryBox = document.getElementById("nameEntryBox");
+  const playerNameInput = document.getElementById("playerNameInput");
+  const saveNameBtn = document.getElementById("saveNameBtn");
+  const startHighscoreList = document.getElementById("startHighscoreList");
+  const endHighscoreList = document.getElementById("endHighscoreList");
 
+  // Stellt sichere positive Radien für Canvas-Zeichenoperationen bereit
   function rSafe(v, minVal = 0.5) {
     return Number.isFinite(v) ? Math.max(minVal, v) : minVal;
   }
 
+  // Erzeugt einen Pfad mit abgerundeten Ecken
   function roundRectPath(c, x, y, w, h, r) {
     const rad = Math.max(0, Math.min(r, Math.abs(w) * 0.5, Math.abs(h) * 0.5));
     c.beginPath();
@@ -293,7 +429,128 @@
     c.closePath();
   }
 
-  // --- Leichtgewichtiges Web-Audio mit Stimmenlimit ---
+  // --- Top-10 Highscore Verwaltung (max. 4 Zeichen) ---
+  const TOP10_KEY = "eulenbaby_kaldenkirchen_top10_v1";
+  const LEGACY_HS_KEY = "eulenbaby_kaldenkirchen_hs_v4";
+  let lastSavedId = null;
+  let pendingScore = 0;
+
+  // Bereinigt Spielernamen auf maximal 4 Zeichen
+  function sanitizeName(raw) {
+    const cleaned = String(raw || "")
+      .toUpperCase()
+      .replace(/[^A-ZÄÖÜ0-9]/g, "")
+      .slice(0, 4);
+    return cleaned || "EULE";
+  }
+
+  // Lädt die gespeicherte Top-10-Liste aus localStorage
+  function loadTop10() {
+    try {
+      const raw = localStorage.getItem(TOP10_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed
+            .filter((e) => e && typeof e.score === "number")
+            .map((e, idx) => ({
+              id: e.id || `init_${idx}`,
+              name: sanitizeName(e.name),
+              score: Math.max(0, Math.floor(e.score))
+            }))
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 10);
+        }
+      }
+      const legacy = parseInt(localStorage.getItem(LEGACY_HS_KEY) || "0", 10) || 0;
+      if (legacy > 0) {
+        return [{ id: "legacy_1", name: "EULE", score: legacy }];
+      }
+    } catch (_) {}
+    return [];
+  }
+
+  let top10 = loadTop10();
+
+  // Speichert die sortierte Top-10-Liste
+  function saveTop10() {
+    top10 = top10
+      .slice()
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10);
+    const topScore = top10.length > 0 ? top10[0].score : 0;
+    try {
+      localStorage.setItem(TOP10_KEY, JSON.stringify(top10));
+      localStorage.setItem(LEGACY_HS_KEY, String(topScore));
+    } catch (_) {}
+  }
+
+  // Prüft, ob eine Punktzahl für die Top 10 ausreicht
+  function qualifiesForTop10(score) {
+    if (score <= 0) return false;
+    if (top10.length < 10) return true;
+    return score > top10[top10.length - 1].score;
+  }
+
+  // Rendert eine Highscore-Liste in das Ziel-Element
+  function renderHighscoreList(targetUl) {
+    targetUl.innerHTML = "";
+    if (top10.length === 0) {
+      const li = document.createElement("li");
+      li.className = "hs-row";
+      li.innerHTML = '<span class="hs-name" style="opacity:0.75;text-align:center;">Noch keine Einträge – fang Geschenke!</span>';
+      targetUl.appendChild(li);
+      return;
+    }
+    top10.forEach((entry, idx) => {
+      const li = document.createElement("li");
+      li.className = "hs-row" + (entry.id === lastSavedId ? " highlight" : "");
+      const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `${idx + 1}.`;
+      li.innerHTML =
+        `<span class="hs-rank">${medal}</span>` +
+        `<span class="hs-name">${entry.name}</span>` +
+        `<span class="hs-pts">${entry.score} Pkt.</span>`;
+      targetUl.appendChild(li);
+    });
+  }
+
+  // Aktualisiert alle Highscore-Anzeigen im UI
+  function refreshAllHighscoreViews() {
+    const best = top10.length > 0 ? top10[0].score : 0;
+    highEl.textContent = String(best);
+    renderHighscoreList(startHighscoreList);
+    renderHighscoreList(endHighscoreList);
+  }
+
+  playerNameInput.addEventListener("input", () => {
+    const pos = sanitizeName(playerNameInput.value);
+    if (playerNameInput.value !== pos) {
+      playerNameInput.value = pos;
+    }
+  });
+
+  // Trägt den neuen Namen in die Top 10 ein
+  function commitHighscoreName() {
+    if (pendingScore <= 0) return;
+    const chosenName = sanitizeName(playerNameInput.value);
+    const id = `hs_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    top10.push({ id, name: chosenName, score: pendingScore });
+    saveTop10();
+    lastSavedId = id;
+    pendingScore = 0;
+    nameEntryBox.classList.add("hidden");
+    refreshAllHighscoreViews();
+  }
+
+  saveNameBtn.addEventListener("click", commitHighscoreName);
+  playerNameInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      commitHighscoreName();
+    }
+  });
+
+  // --- Web-Audio mit Stimmenbegrenzung & Weihnachtsmelodie ---
   let audioCtx = null;
   let soundEnabled = true;
   let activeVoices = 0;
@@ -310,6 +567,7 @@
     [783.99, 0.36], [783.99, 0.36], [698.46, 0.36], [587.33, 0.36], [523.25, 0.96]
   ];
 
+  // Initialisiert oder reaktiviert den AudioContext bei Nutzerinteraktion
   function ensureAudio() {
     if (!soundEnabled) return null;
     try {
@@ -326,6 +584,7 @@
     }
   }
 
+  // Spielt einen kurzen synthetischen Soundeffekt ab
   function playTone(freq, duration, volume = 0.045, type = "sine", slideTo = null) {
     if (!soundEnabled || activeVoices >= MAX_VOICES) return;
     const ac = ensureAudio();
@@ -354,6 +613,7 @@
     }
   }
 
+  // Taktet die Hintergrund-Weihnachtsmelodie während des Spielens
   function tickChristmasMusic(dt) {
     if (!soundEnabled || state.mode !== "playing") return;
     musicTimer -= dt;
@@ -366,12 +626,6 @@
   }
 
   // --- Spielzustand ---
-  const STORAGE_KEY = "eulenbaby_kaldenkirchen_hs_v4";
-  let highScore = 0;
-  try {
-    highScore = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0;
-  } catch (_) {}
-
   let viewW = 390;
   let viewH = 844;
   let dpr = 1;
@@ -433,7 +687,11 @@
       y: 706,
       timerInPhase: 0,
       thrown: false,
-      chasedBySnowman: false
+      chasedBySnowman: false,
+      photobombTimer: 15.0,
+      photobombActive: false,
+      photobombElapsed: 0,
+      photobombDuration: 0.78
     },
     snowman: {
       xRatio: 0.28,
@@ -500,6 +758,7 @@
     }
   ];
 
+  // Erstellt die Schneeflocken für den Hintergrund-Schneefall
   function initSnowflakes() {
     state.snowflakes = [];
     for (let i = 0; i < 42; i++) {
@@ -762,6 +1021,7 @@
     c.restore();
   }
 
+  // Zeichnet die unbewegliche Kulisse einmalig in bgCache
   function rebuildStaticBackground() {
     bgCache.width = Math.round(viewW * dpr);
     bgCache.height = Math.round(viewH * dpr);
@@ -808,6 +1068,7 @@
     bgCtx.fill();
   }
 
+  // Passt Canvas-Größe, DPR und Spielfeld-Skalierung an das aktuelle Viewport-Format an
   function resize() {
     const wrap = document.getElementById("game-wrap");
     const rect = wrap.getBoundingClientRect();
@@ -831,13 +1092,16 @@
     rebuildStaticBackground();
   }
 
+  // Aktualisiert Punkte, verbleibende Geschenke und Highscore im HUD
   function updateHud() {
     scoreEl.textContent = String(state.score);
-    highEl.textContent = String(highScore);
+    const best = top10.length > 0 ? Math.max(top10[0].score, state.score) : state.score;
+    highEl.textContent = String(best);
     const remaining = Math.max(0, state.maxMissed - state.missedGifts);
     livesEl.textContent = "🎁".repeat(remaining) || "💔";
   }
 
+  // Fügt ein aufsteigendes Punkte- oder Status-Popup hinzu
   function addPopup(text, x, y, color = "#fff4a3") {
     if (state.popups.length > 14) state.popups.shift();
     state.popups.push({
@@ -851,6 +1115,7 @@
     });
   }
 
+  // Erzeugt Partikel bei Treffern, Stößen oder verpassten Paketen
   function addParticles(x, y, count, colors) {
     for (let i = 0; i < count; i++) {
       if (state.particles.length > 48) state.particles.shift();
@@ -869,6 +1134,7 @@
     }
   }
 
+  // Startet eine neue Spielrunde und setzt alle Timer/Figuren zurück
   function startGame() {
     ensureAudio();
     state.mode = "playing";
@@ -881,6 +1147,7 @@
     state.particles = [];
     state.popups = [];
     state.notes = [];
+    pendingScore = 0;
 
     state.player.x = viewW * 0.5;
     state.player.vx = 0;
@@ -904,6 +1171,9 @@
     state.prankster.timer = 10.0;
     state.prankster.active = false;
     state.prankster.chasedBySnowman = false;
+    state.prankster.photobombTimer = 15.0;
+    state.prankster.photobombActive = false;
+    state.prankster.photobombElapsed = 0;
 
     state.snowman.knockedTimer = 0;
     state.snowman.knockAngle = 0;
@@ -920,23 +1190,36 @@
     startOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     gameOverOverlay.classList.add("hidden");
+    nameEntryBox.classList.add("hidden");
     updateHud();
   }
 
+  // Beendet die Runde nach 3 verpassten Geschenken
   function triggerGameOver() {
     state.mode = "gameover";
-    if (state.score > highScore) {
-      highScore = state.score;
-      try { localStorage.setItem(STORAGE_KEY, String(highScore)); } catch (_) {}
+    const isTop10 = qualifiesForTop10(state.score);
+    if (isTop10) {
+      pendingScore = state.score;
+      playerNameInput.value = "";
+      nameEntryBox.classList.remove("hidden");
+    } else {
+      pendingScore = 0;
+      nameEntryBox.classList.add("hidden");
     }
+    refreshAllHighscoreViews();
     updateHud();
     finalStatsEl.innerHTML =
-      `Punkte: <strong>${state.score}</strong><br>` +
-      `Gefangene Geschenke: <strong>${state.caughtGifts}</strong><br>` +
-      `Highscore: <strong>${highScore}</strong>`;
+      `Punkte: <strong>${state.score}</strong> · ` +
+      `Geschenke: <strong>${state.caughtGifts}</strong>`;
     gameOverOverlay.classList.remove("hidden");
+    if (isTop10) {
+      setTimeout(() => {
+        try { playerNameInput.focus(); } catch (_) {}
+      }, 120);
+    }
   }
 
+  // Schaltet zwischen Spiel und Pause um
   function togglePause() {
     if (state.mode === "playing") {
       state.mode = "paused";
@@ -947,12 +1230,13 @@
     }
   }
 
-  // --- Steuerung ---
+  // --- Steuerung (Tastatur, Touch-Buttons und Canvas-Pointer) ---
   const keys = { left: false, right: false };
   let thumbLeft = false;
   let thumbRight = false;
 
   window.addEventListener("keydown", (e) => {
+    if (state.mode === "gameover" && document.activeElement === playerNameInput) return;
     if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
     if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
     if (e.key === "Escape" || e.key === "p" || e.key === "P") togglePause();
@@ -1027,7 +1311,12 @@
   });
 
   document.getElementById("startBtn").addEventListener("click", startGame);
-  document.getElementById("restartBtn").addEventListener("click", startGame);
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    if (!nameEntryBox.classList.contains("hidden") && pendingScore > 0) {
+      commitHighscoreName();
+    }
+    startGame();
+  });
   document.getElementById("resumeBtn").addEventListener("click", togglePause);
   pauseBtn.addEventListener("click", togglePause);
   soundBtn.addEventListener("click", () => {
@@ -1036,7 +1325,7 @@
     if (soundEnabled) ensureAudio();
   });
 
-  // --- Mehrere lustige Hintergrund-Aktionen (inkl. Auto fährt Schneemann um & Schneemann verfolgt Schneeball-Werfer) ---
+  // --- Lustige Hintergrund-Aktionen im Ortskern ---
   function triggerBgEvent() {
     const pool = ["carHitsSnowman", "bells", "snowballSign", "elf", "aurora", "gluhwein", "catWindow", "shootingStar"];
     const candidates = pool.filter((id) => id !== state.bgEvent.lastId);
@@ -1858,6 +2147,172 @@
     ctx.restore();
   }
 
+  // Zeichnet den Nahaufnahme-Auftritt des Schneeballwerfers mit breitem Grinsen und herausgestreckter Zunge
+  function drawPranksterPhotobomb() {
+    const p = state.prankster;
+    if (!p.photobombActive) return;
+
+    const t = Math.min(1, Math.max(0, p.photobombElapsed / p.photobombDuration));
+    const popIn = Math.sin(Math.min(1, t * 2.3) * Math.PI * 0.5);
+    const slideOut = t > 0.72 ? (t - 0.72) / 0.28 : 0;
+    const scale = (0.35 + popIn * 1.05) * (1 - slideOut * 0.35);
+    const offsetY = slideOut * 140 * unit;
+    const tilt = Math.sin(t * Math.PI * 3) * 0.05;
+
+    const minDim = Math.min(viewW, viewH);
+    const faceScale = Math.max(1.3, (minDim / 185) * scale);
+
+    ctx.save();
+    ctx.translate(viewW * 0.5, viewH * 0.52 + offsetY);
+    ctx.rotate(tilt);
+    ctx.scale(faceScale, faceScale);
+
+    // Leichter Schatten-Schimmer um das Gesicht für Tiefe
+    ctx.fillStyle = "rgba(5, 10, 22, 0.22)";
+    ctx.beginPath();
+    ctx.arc(0, 6, 98, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Kapuze / dunkles Haar im Hintergrund
+    ctx.fillStyle = "#14161c";
+    ctx.beginPath();
+    ctx.arc(0, -18, 86, Math.PI * 0.92, Math.PI * 2.08);
+    ctx.lineTo(82, 52);
+    ctx.quadraticCurveTo(0, 96, -82, 52);
+    ctx.closePath();
+    ctx.fill();
+
+    // Kragen der dunklen Jacke unten
+    ctx.fillStyle = "#1d2028";
+    roundRectPath(ctx, -96, 62, 192, 65, 26);
+    ctx.fill();
+    ctx.strokeStyle = "#b5bec9";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 62);
+    ctx.lineTo(0, 125);
+    ctx.stroke();
+
+    // Große Ohren seitlich
+    ctx.fillStyle = "#e6b08e";
+    ctx.beginPath();
+    ctx.ellipse(-76, 6, 16, 25, -0.14, 0, Math.PI * 2);
+    ctx.ellipse(76, 6, 16, 25, 0.14, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gesicht
+    ctx.fillStyle = "#f5c7a8";
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 72, 78, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Dreitagebart / Kinnpartie
+    ctx.fillStyle = "#9da4ae";
+    ctx.beginPath();
+    ctx.arc(0, 10, 70, 0.08 * Math.PI, 0.92 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "#f5c7a8";
+    ctx.beginPath();
+    ctx.ellipse(0, 22, 46, 32, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Schnurrbart
+    ctx.strokeStyle = "#c2c9d4";
+    ctx.lineWidth = 11;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(0, 26, 34, 1.13 * Math.PI, 1.87 * Math.PI);
+    ctx.stroke();
+
+    // Freche Augen und hochgezogene Augenbrauen
+    for (const dir of [-1, 1]) {
+      const ex = dir * 26;
+      const ey = -16;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.ellipse(ex, ey, 15, 11.5, dir * 0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#222834";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#3c6fa3";
+      ctx.beginPath();
+      ctx.arc(ex, ey, 7.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#101722";
+      ctx.beginPath();
+      ctx.arc(ex, ey, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(ex - 2.4, ey - 2.6, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#3e3631";
+      ctx.lineWidth = 6.5;
+      ctx.beginPath();
+      ctx.moveTo(ex - dir * 15, ey - 17);
+      ctx.quadraticCurveTo(ex, ey - (dir < 0 ? 27 : 22), ex + dir * 15, ey - 15);
+      ctx.stroke();
+    }
+
+    // Nase
+    ctx.fillStyle = "#e3ad8b";
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 11, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Breites Grinsen
+    ctx.fillStyle = "#7a1421";
+    ctx.beginPath();
+    ctx.arc(0, 20, 31, 0.06 * Math.PI, 0.94 * Math.PI);
+    ctx.closePath();
+    ctx.fill();
+
+    // Obere Zahnreihe
+    ctx.fillStyle = "#ffffff";
+    roundRectPath(ctx, -23, 21, 46, 10, 4);
+    ctx.fill();
+
+    // Frech herausgestreckte Zunge mit leichtem Wackeln
+    const tongueWag = Math.sin(t * 28) * 3.5;
+    ctx.fillStyle = "#ff5c77";
+    ctx.beginPath();
+    ctx.moveTo(-12 + tongueWag * 0.4, 30);
+    ctx.quadraticCurveTo(-15 + tongueWag, 58, tongueWag, 61);
+    ctx.quadraticCurveTo(15 + tongueWag, 58, 12 + tongueWag * 0.4, 30);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#b82542";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.strokeStyle = "#d93856";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(tongueWag * 0.5, 33);
+    ctx.lineTo(tongueWag * 0.9, 53);
+    ctx.stroke();
+
+    // Stirnband / Kappe oben
+    ctx.fillStyle = "#181b22";
+    ctx.beginPath();
+    ctx.arc(0, -32, 72, Math.PI, 0);
+    ctx.fill();
+
+    // Schirm nach links
+    ctx.fillStyle = "#232732";
+    ctx.beginPath();
+    ctx.moveTo(-98, -32);
+    ctx.quadraticCurveTo(-52, -56, 26, -35);
+    ctx.quadraticCurveTo(-36, -24, -98, -32);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   // --- Sammelobjekte ---
   function spawnItem() {
     const roll = Math.random();
@@ -1932,7 +2387,7 @@
     ctx.restore();
   }
 
-  // --- Update ---
+  // --- Spiel-Update pro Frame ---
   function update(dt) {
     state.time += dt;
 
@@ -2210,6 +2665,25 @@
       }
     }
 
+    // Photobomb-Timer: Etwa alle 15 Sekunden grinst der Schneeballwerfer ganz nah ins Bild
+    if (!pr.photobombActive) {
+      pr.photobombTimer -= dt;
+      if (pr.photobombTimer <= 0) {
+        pr.photobombActive = true;
+        pr.photobombElapsed = 0;
+        pr.photobombDuration = 0.78;
+        pr.photobombTimer = 15.0;
+        addPopup("😜 Bääh!", viewW * 0.5, viewH * 0.24, "#ff9eb5");
+        playTone(523.25, 0.11, 0.045, "triangle", 783.99);
+      }
+    } else {
+      pr.photobombElapsed += dt;
+      if (pr.photobombElapsed >= pr.photobombDuration) {
+        pr.photobombActive = false;
+        pr.photobombElapsed = 0;
+      }
+    }
+
     if (sm.chasing) {
       sm.chaseTimer -= dt;
       if (sm.chaseTimer > 1.0) {
@@ -2287,10 +2761,6 @@
       if (Math.abs(it.x - p.x) < 34 * unit && Math.abs(it.y - catchY) < 40 * unit) {
         state.score += it.points;
         if (it.kind === "gift" || it.kind === "goldGift") state.caughtGifts++;
-        if (state.score > highScore) {
-          highScore = state.score;
-          try { localStorage.setItem(STORAGE_KEY, String(highScore)); } catch (_) {}
-        }
         addParticles(it.x, it.y, 10, ["#ffd447", "#ff4d6d", "#6be8ff", "#ffffff"]);
         addPopup(`+${it.points}`, it.x, it.y - 16 * unit, "#ffe875");
         playTone(it.kind === "goldGift" ? 784 : 587.33, 0.14, 0.06, "triangle", it.kind === "goldGift" ? 1046 : 880);
@@ -2341,6 +2811,7 @@
     }
   }
 
+  // --- Frame-Rendering ---
   function render() {
     drawDynamicBackgroundOverlays();
     drawSantaSleigh();
@@ -2355,6 +2826,8 @@
       ctx.arc(sb.x, sb.y, rSafe(7.5 * unit), 0, Math.PI * 2);
       ctx.fill();
     }
+
+    drawPranksterPhotobomb();
 
     drawEulenbaby(ctx, state.player.x, state.player.y, 1.05 * unit, {
       walkPhase: state.player.walkPhase,
@@ -2404,6 +2877,7 @@
     }
   }
 
+  // Zeichnet das Startmenü-Porträt des Eulenbabys
   function renderAvatar() {
     avatarCtx.clearRect(0, 0, 240, 240);
     const g = avatarCtx.createLinearGradient(0, 0, 240, 240);
@@ -2429,9 +2903,11 @@
   window.addEventListener("resize", resize);
   resize();
   renderAvatar();
+  refreshAllHighscoreViews();
   updateHud();
   requestAnimationFrame(loop);
 })();
 </script>
 </body>
 </html>
+```
