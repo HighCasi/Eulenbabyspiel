@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -8,12 +9,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Eulenbaby &amp; der Geschenke-Regen – Kaldenkirchen</title>
 <style>
+  /* Safe-Area-Variablen für moderne Smartphones mit Notch / Home-Indikator */
   :root {
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-right: env(safe-area-inset-right, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
   }
+
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -22,15 +25,17 @@
     margin: 0;
     padding: 0;
   }
+
   html, body {
     width: 100vw;
     height: 100dvh;
     overflow: hidden;
     background: #071122;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: #ffffff;
     touch-action: none;
   }
+
   #game-wrap {
     position: relative;
     width: 100vw;
@@ -38,12 +43,15 @@
     overflow: hidden;
     background: #0a162b;
   }
+
   canvas#gameCanvas {
     display: block;
     width: 100%;
     height: 100%;
     touch-action: none;
   }
+
+  /* Obere Spielanzeige (HUD) */
   #hud {
     position: absolute;
     top: calc(var(--safe-top) + 10px);
@@ -56,26 +64,29 @@
     pointer-events: none;
     z-index: 10;
   }
+
   .hud-pill {
     display: flex;
     align-items: center;
     gap: 6px;
     padding: 7px 12px;
     border-radius: 999px;
-    background: rgba(10, 22, 46, 0.86);
+    background: rgba(10, 22, 46, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.22);
     font-weight: 700;
     font-size: clamp(13px, 3.5vw, 16px);
   }
+
   .hud-actions {
     display: flex;
     align-items: center;
     gap: 8px;
     pointer-events: auto;
   }
+
   .icon-btn {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.24);
     background: rgba(13, 28, 56, 0.92);
@@ -85,9 +96,12 @@
     place-items: center;
     cursor: pointer;
   }
+
   .icon-btn:active {
     transform: scale(0.93);
   }
+
+  /* Menüs & Overlays */
   .overlay {
     position: absolute;
     inset: 0;
@@ -101,10 +115,12 @@
     text-align: center;
     overflow-y: auto;
   }
+
   .overlay.hidden {
     display: none;
     pointer-events: none;
   }
+
   .avatar-ring {
     width: 124px;
     height: 124px;
@@ -114,42 +130,48 @@
     margin-bottom: 12px;
     flex-shrink: 0;
   }
+
   .avatar-ring canvas {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     display: block;
   }
+
   h1 {
     font-size: clamp(22px, 6.2vw, 31px);
     line-height: 1.15;
     font-weight: 800;
     margin-bottom: 8px;
   }
+
   .subtitle {
-    max-width: 410px;
+    max-width: 420px;
     font-size: clamp(13px, 3.5vw, 15px);
     line-height: 1.42;
     color: rgba(235, 244, 255, 0.9);
     margin-bottom: 16px;
   }
+
   .legend-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     width: 100%;
-    max-width: 390px;
+    max-width: 400px;
     margin-bottom: 18px;
     text-align: left;
   }
+
   .legend-item {
     background: rgba(255, 255, 255, 0.09);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 13px;
+    border-radius: 14px;
     padding: 8px 10px;
     font-size: 12px;
     line-height: 1.3;
   }
+
   .primary-btn {
     padding: 14px 32px;
     border-radius: 999px;
@@ -160,10 +182,13 @@
     font-weight: 800;
     cursor: pointer;
     min-width: 210px;
+    box-shadow: 0 8px 20px rgba(201, 34, 50, 0.42);
   }
+
   .primary-btn:active {
     transform: scale(0.96);
   }
+
   .stats-box {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -174,6 +199,8 @@
     font-size: 15px;
     line-height: 1.65;
   }
+
+  /* Untere Daumentasten für Touch-Bedienung */
   #touch-controls {
     position: absolute;
     left: calc(var(--safe-left) + 14px);
@@ -184,12 +211,13 @@
     pointer-events: none;
     z-index: 9;
   }
+
   .thumb-btn {
-    width: 60px;
-    height: 60px;
+    width: 62px;
+    height: 62px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.26);
-    background: rgba(12, 26, 52, 0.72);
+    background: rgba(12, 26, 52, 0.74);
     color: #fff;
     font-size: 24px;
     display: grid;
@@ -197,8 +225,9 @@
     pointer-events: auto;
     cursor: pointer;
   }
+
   .thumb-btn.active, .thumb-btn:active {
-    background: rgba(255, 88, 100, 0.85);
+    background: rgba(255, 88, 100, 0.88);
     transform: scale(0.94);
   }
 </style>
@@ -231,10 +260,10 @@
       Fange im winterlichen Ortskern von Nettetal-Kaldenkirchen so viele Geschenke wie möglich! Erst bei <strong>3 verpassten Geschenken</strong> endet das Spiel.
     </p>
     <div class="legend-grid">
-      <div class="legend-item">🎁 <strong>Geschenk:</strong> +10 Punkte (3 verpasste = Ende)</div>
+      <div class="legend-item">🎁 <strong>Geschenk:</strong> +10 Pkt. · Zuckerstange +15 · Stern +20</div>
       <div class="legend-item">✨ <strong>Goldpaket:</strong> +30 Punkte vom Schlitten</div>
-      <div class="legend-item">🦉 <strong>Kleines Eulenbaby:</strong> Stößt Geschenke an &amp; sieht Sterne</div>
-      <div class="legend-item">🎤 <strong>Roland Kaiser:</strong> Sprechblasen-Hits &amp; Ablenkung</div>
+      <div class="legend-item">🦉 <strong>Kleines Eulenbaby:</strong> Stößt Geschenke an &amp; bringt Sterne</div>
+      <div class="legend-item">🎤 <strong>Roland Kaiser:</strong> Sprechblasen-Hits &amp; verträumter Gang</div>
     </div>
     <button type="button" class="primary-btn" id="startBtn">Jetzt spielen</button>
   </div>
@@ -261,6 +290,7 @@
   const avatarCanvas = document.getElementById("avatarCanvas");
   const avatarCtx = avatarCanvas.getContext("2d");
 
+  // Offscreen-Cache für den statischen Ortskern (St. Clemens, Fachwerk-/Geschäftshäuser, Baum, Ortsschild)
   const bgCache = document.createElement("canvas");
   const bgCtx = bgCache.getContext("2d", { alpha: false });
 
@@ -274,6 +304,7 @@
   const gameOverOverlay = document.getElementById("gameOverOverlay");
   const finalStatsEl = document.getElementById("finalStats");
 
+  // Sicherheitshelfer für Radien und abgerundete Rechtecke
   function rSafe(v, minVal = 0.5) {
     return Number.isFinite(v) ? Math.max(minVal, v) : minVal;
   }
@@ -293,7 +324,7 @@
     c.closePath();
   }
 
-  // --- Leichtgewichtiges Web-Audio mit Stimmenlimit (verhindert Hänger) ---
+  // --- Leichtgewichtiges Web-Audio mit Stimmenbegrenzung ---
   let audioCtx = null;
   let soundEnabled = true;
   let activeVoices = 0;
@@ -366,7 +397,7 @@
   }
 
   // --- Spielzustand ---
-  const STORAGE_KEY = "eulenbaby_kaldenkirchen_hs_v3";
+  const STORAGE_KEY = "eulenbaby_kaldenkirchen_hs_v4";
   let highScore = 0;
   try {
     highScore = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0;
@@ -416,7 +447,7 @@
       dropsLeft: 3
     },
     roland: {
-      timer: 11.0,
+      timer: 9.0,
       active: false,
       phase: "enter",
       x: -60,
@@ -428,17 +459,34 @@
     prankster: {
       timer: 10.0,
       active: false,
-      phase: "enter",
+      phase: "enter", // "enter" | "throw" | "laugh" | "exit"
       x: 450,
       y: 706,
       timerInPhase: 0,
       thrown: false
     },
+    // Schneemann: etwas größer, kann wütend dem Schneeball-Werfer hinterherrennen oder vom roten Auto umgefahren werden
+    snowman: {
+      mode: "idle", // "idle" | "dance" | "chase" | "knocked" | "recover"
+      xRatio: 0.30,
+      x: 117,
+      vx: 0,
+      timer: 0,
+      tilt: 0
+    },
+    // Rotes Winter-Auto, das den Schneemann umfährt
+    carEvent: {
+      timer: 14.5,
+      active: false,
+      x: -110,
+      vx: 245,
+      hitSnowman: false
+    },
     bgEvent: {
-      timer: 2.5,
+      timer: 2.2,
       activeId: null,
       elapsed: 0,
-      duration: 4.2,
+      duration: 4.0,
       lastId: null
     },
     items: [],
@@ -501,48 +549,44 @@
     }
   }
 
-  // --- Statische Kulisse von Nettetal-Kaldenkirchen (St. Clemens + historische Häuser & Geschäfte) ---
-  function drawTownhouse(c, x, baseY, w, h, wallCol, roofCol, shopName, hasGable) {
+  // --- Ortskern von Nettetal-Kaldenkirchen (St. Clemens + Fachwerk-/Geschäftshäuser + Baum + Ortsschild) ---
+  function drawTownhouse(c, x, baseY, w, h, wallCol, roofCol, shopName, hasTimber) {
     c.save();
     c.translate(x, baseY);
 
-    // Fassade
     c.fillStyle = wallCol;
     roundRectPath(c, -w * 0.5, -h, w, h, 3);
     c.fill();
 
-    // Dach / Treppengiebel
-    c.fillStyle = roofCol;
-    if (hasGable) {
+    // Fachwerkbalken im Obergeschoss für niederrheinischen Ortskern-Charakter
+    if (hasTimber) {
+      c.strokeStyle = "#4d2c19";
+      c.lineWidth = 2;
+      c.strokeRect(-w * 0.48, -h + 4, w * 0.96, h - 34);
       c.beginPath();
-      c.moveTo(-w * 0.54, -h);
-      c.lineTo(-w * 0.36, -h - 10);
-      c.lineTo(-w * 0.36, -h - 18);
-      c.lineTo(-w * 0.18, -h - 18);
-      c.lineTo(-w * 0.18, -h - 26);
-      c.lineTo(w * 0.18, -h - 26);
-      c.lineTo(w * 0.18, -h - 18);
-      c.lineTo(w * 0.36, -h - 18);
-      c.lineTo(w * 0.36, -h - 10);
-      c.lineTo(w * 0.54, -h);
-      c.closePath();
-      c.fill();
-    } else {
-      c.beginPath();
-      c.moveTo(-w * 0.56, -h);
-      c.lineTo(0, -h - 24);
-      c.lineTo(w * 0.56, -h);
-      c.closePath();
-      c.fill();
-      // Schneekante auf Dach
-      c.strokeStyle = "#f2f8ff";
-      c.lineWidth = 3;
-      c.beginPath();
-      c.moveTo(-w * 0.55, -h);
-      c.lineTo(0, -h - 24);
-      c.lineTo(w * 0.55, -h);
+      c.moveTo(-w * 0.48, -h + 14);
+      c.lineTo(w * 0.48, -h + 14);
+      c.moveTo(0, -h + 4);
+      c.lineTo(0, -30);
       c.stroke();
     }
+
+    // Dach mit Schneekante
+    c.fillStyle = roofCol;
+    c.beginPath();
+    c.moveTo(-w * 0.56, -h);
+    c.lineTo(0, -h - 24);
+    c.lineTo(w * 0.56, -h);
+    c.closePath();
+    c.fill();
+
+    c.strokeStyle = "#f2f8ff";
+    c.lineWidth = 3;
+    c.beginPath();
+    c.moveTo(-w * 0.55, -h);
+    c.lineTo(0, -h - 24);
+    c.lineTo(w * 0.55, -h);
+    c.stroke();
 
     // Obergeschoss-Fenster
     const cols = w > 54 ? 3 : 2;
@@ -550,35 +594,33 @@
     for (let i = 1; i <= cols; i++) {
       const wx = -w * 0.5 + i * stepX;
       c.fillStyle = "#ffd66b";
-      roundRectPath(c, wx - 5.5, -h + 14, 11, 16, 2);
+      roundRectPath(c, wx - 5.5, -h + 15, 11, 15, 2);
       c.fill();
       c.strokeStyle = "#ffffff";
       c.lineWidth = 1;
-      c.strokeRect(wx - 5.5, -h + 14, 11, 16);
+      c.strokeRect(wx - 5.5, -h + 15, 11, 15);
     }
 
-    // Erdgeschoss: kleines Geschäft mit beleuchtetem Schaufenster & Markise
-    c.fillStyle = "#ffdf85";
-    roundRectPath(c, -w * 0.38, -28, w * 0.52, 20, 2);
+    // Geschäft im Erdgeschoss (Schaufenster, Tür, Markise & Schild)
+    c.fillStyle = "#ffe28a";
+    roundRectPath(c, -w * 0.38, -27, w * 0.50, 19, 2);
     c.fill();
     c.fillStyle = "#4b2c1d";
-    roundRectPath(c, w * 0.18, -28, w * 0.22, 28, 2);
+    roundRectPath(c, w * 0.17, -27, w * 0.22, 27, 2);
     c.fill();
 
-    // Markise
     c.fillStyle = shopName === "Bäckerei" ? "#b82535" : "#1c6b43";
-    roundRectPath(c, -w * 0.44, -33, w * 0.88, 6, 2);
+    roundRectPath(c, -w * 0.44, -32, w * 0.88, 6, 2);
     c.fill();
 
-    // Ladenschild
     if (shopName) {
       c.fillStyle = "#192234";
-      roundRectPath(c, -w * 0.42, -45, w * 0.84, 10, 2);
+      roundRectPath(c, -w * 0.42, -44, w * 0.84, 10, 2);
       c.fill();
       c.fillStyle = "#ffe58f";
       c.font = "bold 6.5px sans-serif";
       c.textAlign = "center";
-      c.fillText(shopName, 0, -37.5);
+      c.fillText(shopName, 0, -36.5);
     }
 
     c.restore();
@@ -589,7 +631,6 @@
     c.translate(cx, baseY);
     c.scale(s, s);
 
-    // Langhaus (Backstein)
     c.fillStyle = "#8d2e28";
     roundRectPath(c, -74, -90, 148, 90, 4);
     c.fill();
@@ -619,7 +660,6 @@
       c.fill();
     }
 
-    // Hauptturm St. Clemens
     c.fillStyle = "#9c332c";
     roundRectPath(c, -26, -148, 52, 148, 3);
     c.fill();
@@ -628,7 +668,6 @@
     c.fillRect(-28, -104, 56, 5);
     c.fillRect(-28, -150, 56, 6);
 
-    // Turmuhr
     c.fillStyle = "#fff8df";
     c.beginPath();
     c.arc(0, -107, 8.5, 0, Math.PI * 2);
@@ -642,7 +681,6 @@
     c.lineTo(4.5, -105);
     c.stroke();
 
-    // Rosette & Portal
     c.fillStyle = "#ffd369";
     c.beginPath();
     c.arc(0, -76, 10, 0, Math.PI * 2);
@@ -651,7 +689,6 @@
     roundRectPath(c, -10, -45, 20, 45, 10);
     c.fill();
 
-    // Schiefer-Spitzturm
     c.fillStyle = "#232e40";
     c.beginPath();
     c.moveTo(-30, -150);
@@ -766,7 +803,6 @@
     bgCache.height = Math.round(viewH * dpr);
     bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Nachthimmel
     const sky = bgCtx.createLinearGradient(0, 0, 0, groundY);
     sky.addColorStop(0, "#060e1f");
     sky.addColorStop(0.55, "#112547");
@@ -774,7 +810,6 @@
     bgCtx.fillStyle = sky;
     bgCtx.fillRect(0, 0, viewW, groundY);
 
-    // Sterne
     for (let i = 0; i < 26; i++) {
       const sx = ((i * 97 + 23) % 1000) / 1000 * viewW;
       const sy = ((i * 53 + 17) % 1000) / 1000 * (groundY * 0.42);
@@ -786,22 +821,16 @@
 
     const baseTownY = groundY - 10 * unit;
 
-    // Niederrheinische Häuser & kleine Geschäfte links & rechts um die Kirche St. Clemens
-    drawTownhouse(bgCtx, viewW * 0.11, baseTownY, 64 * unit, 76 * unit, "#a64b3b", "#2a3547", "Bäckerei", true);
-    drawTownhouse(bgCtx, viewW * 0.27, baseTownY, 58 * unit, 68 * unit, "#d9c7ad", "#354154", "Café Clemens", false);
-    drawTownhouse(bgCtx, viewW * 0.72, baseTownY, 60 * unit, 72 * unit, "#8f3f36", "#2a3547", "Geschenke", true);
-    drawTownhouse(bgCtx, viewW * 0.88, baseTownY, 62 * unit, 66 * unit, "#c9b598", "#354154", "Blumen", false);
+    // Häuser & Geschäfte um St. Clemens in Nettetal-Kaldenkirchen
+    drawTownhouse(bgCtx, viewW * 0.10, baseTownY, 64 * unit, 76 * unit, "#a64b3b", "#2a3547", "Bäckerei", true);
+    drawTownhouse(bgCtx, viewW * 0.26, baseTownY, 58 * unit, 68 * unit, "#d9c7ad", "#354154", "Café Clemens", false);
+    drawTownhouse(bgCtx, viewW * 0.73, baseTownY, 60 * unit, 72 * unit, "#8f3f36", "#2a3547", "Geschenke", true);
+    drawTownhouse(bgCtx, viewW * 0.89, baseTownY, 62 * unit, 66 * unit, "#c9b598", "#354154", "Blumen", true);
 
-    // Kirche St. Clemens im Zentrum des Kirchplatzes
     drawStClemensStatic(bgCtx, viewW * 0.50, groundY - 12 * unit, 0.84 * unit);
-
-    // Weihnachtsbaum links auf dem Kirchplatz
     drawChristmasTreeStatic(bgCtx, viewW * 0.14, groundY - 7 * unit, 0.84 * unit);
-
-    // Ortseingangsschild Kaldenkirchen / Stadt Nettetal rechts
     drawTownSignStatic(bgCtx, viewW * 0.85, groundY - 6 * unit, 0.80 * unit);
 
-    // Verschneiter Kirchplatz-Boden
     const snowGrad = bgCtx.createLinearGradient(0, groundY - 10 * unit, 0, viewH);
     snowGrad.addColorStop(0, "#eef7ff");
     snowGrad.addColorStop(0.35, "#cfe5fa");
@@ -834,6 +863,9 @@
     state.babyOwl.y = Math.max(145 * unit, Math.min(groundY - 210 * unit, viewH * 0.31));
     state.roland.y = groundY + 6 * unit;
     state.prankster.y = groundY + 6 * unit;
+    if (state.snowman.mode === "idle" || state.snowman.mode === "dance") {
+      state.snowman.x = viewW * state.snowman.xRatio;
+    }
 
     if (state.snowflakes.length === 0) initSnowflakes();
     rebuildStaticBackground();
@@ -909,9 +941,18 @@
     state.roland.timer = 9.0;
     state.roland.active = false;
 
-    // Alle 10 Sekunden Schneeball-Werfer
     state.prankster.timer = 10.0;
     state.prankster.active = false;
+
+    state.snowman.mode = "idle";
+    state.snowman.x = viewW * state.snowman.xRatio;
+    state.snowman.vx = 0;
+    state.snowman.timer = 0;
+    state.snowman.tilt = 0;
+
+    state.carEvent.timer = 14.0;
+    state.carEvent.active = false;
+    state.carEvent.hitSnowman = false;
 
     state.bgEvent.timer = 2.2;
     state.bgEvent.activeId = null;
@@ -1010,10 +1051,10 @@
         rot: 0,
         vRot: 3.5,
         r: 16 * unit,
-        points: 15,
+        points: 20,
         deflected: false
       });
-      addPopup("✨ +15", state.babyOwl.x, state.babyOwl.y - 24 * unit, "#ffe875");
+      addPopup("✨ +20", state.babyOwl.x, state.babyOwl.y - 24 * unit, "#ffe875");
       playTone(880, 0.12, 0.05, "sine", 1174);
       return;
     }
@@ -1038,9 +1079,9 @@
     if (soundEnabled) ensureAudio();
   });
 
-  // --- Mehrere lustige Hintergrund-Aktionen ---
+  // --- Lustige Hintergrund-Aktionen ---
   function triggerBgEvent() {
-    const pool = ["snowman", "bells", "snowballSign", "elf", "aurora", "gluhwein", "catWindow", "shootingStar"];
+    const pool = ["dance", "bells", "snowballSign", "elf", "aurora", "gluhwein", "catWindow", "shootingStar"];
     const candidates = pool.filter((id) => id !== state.bgEvent.lastId);
     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
     state.bgEvent.activeId = chosen;
@@ -1048,14 +1089,147 @@
     state.bgEvent.elapsed = 0;
     state.bgEvent.duration = chosen === "aurora" ? 5.2 : 3.8;
 
-    if (chosen === "bells") addPopup("🔔 Bim-Bam! 🕊️", viewW * 0.50, groundY - 245 * unit, "#ffe89e");
-    else if (chosen === "snowballSign") addPopup("❄️ Platsch am Schild!", viewW * 0.84, groundY - 118 * unit, "#d9f3ff");
-    else if (chosen === "elf") addPopup("🧝 Huch, ein Wichtel!", viewW * 0.21, groundY - 92 * unit, "#b7ffbe");
-    else if (chosen === "aurora") addPopup("🌠 Polarlicht über Nettetal!", viewW * 0.50, viewH * 0.14, "#8cffdb");
-    else if (chosen === "gluhwein") addPopup("🧣 Wuff & Glühwein!", viewW * 0.65, groundY - 66 * unit, "#ffd1b3");
-    else if (chosen === "snowman") addPopup("🎩 Hopla!", viewW * 0.30, groundY - 104 * unit, "#ffffff");
-    else if (chosen === "catWindow") addPopup("🥖 Frische Weckmänner!", viewW * 0.12, groundY - 98 * unit, "#ffe49e");
-    else if (chosen === "shootingStar") addPopup("💫 Wünsch dir was!", viewW * 0.62, viewH * 0.16, "#fff5a8");
+    if (chosen === "dance" && state.snowman.mode === "idle") {
+      state.snowman.mode = "dance";
+      addPopup("🎩 Schneemann-Groove!", state.snowman.x, groundY - 122 * unit, "#ffffff");
+    } else if (chosen === "bells") {
+      addPopup("🔔 Bim-Bam! 🕊️", viewW * 0.50, groundY - 245 * unit, "#ffe89e");
+    } else if (chosen === "snowballSign") {
+      addPopup("❄️ Platsch am Schild!", viewW * 0.84, groundY - 118 * unit, "#d9f3ff");
+    } else if (chosen === "elf") {
+      addPopup("🧝 Huch, ein Wichtel!", viewW * 0.21, groundY - 92 * unit, "#b7ffbe");
+    } else if (chosen === "aurora") {
+      addPopup("🌠 Polarlicht über Nettetal!", viewW * 0.50, viewH * 0.14, "#8cffdb");
+    } else if (chosen === "gluhwein") {
+      addPopup("🧣 Wuff & Glühwein!", viewW * 0.65, groundY - 66 * unit, "#ffd1b3");
+    } else if (chosen === "catWindow") {
+      addPopup("🥖 Frische Weckmänner!", viewW * 0.12, groundY - 98 * unit, "#ffe49e");
+    } else if (chosen === "shootingStar") {
+      addPopup("💫 Wünsch dir was!", viewW * 0.62, viewH * 0.16, "#fff5a8");
+    }
+  }
+
+  function drawSnowman() {
+    const sm = state.snowman;
+    const isAngry = sm.mode === "chase";
+    const isKnocked = sm.mode === "knocked" || sm.mode === "recover";
+    const isDancing = sm.mode === "dance";
+
+    const hop = isAngry
+      ? Math.abs(Math.sin(state.time * 18)) * 9 * unit
+      : isDancing
+      ? Math.abs(Math.sin(state.time * 9)) * 12 * unit
+      : 0;
+
+    const tilt = isKnocked
+      ? sm.tilt
+      : isAngry
+      ? Math.sin(state.time * 18) * 0.12
+      : isDancing
+      ? Math.sin(state.time * 9) * 0.22
+      : 0;
+
+    ctx.save();
+    ctx.translate(sm.x, groundY - 5 * unit - hop);
+    ctx.rotate(tilt);
+    // Etwas größer als zuvor (0.92 * unit)
+    ctx.scale(0.92 * unit, 0.92 * unit);
+
+    // Unterer Schneeball
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(0, -18, 20, 0, Math.PI * 2);
+    ctx.arc(0, -45, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Roter Schal beim wütenden Hinterherrennen
+    if (isAngry) {
+      ctx.fillStyle = "#d92338";
+      roundRectPath(ctx, -14, -34, 28, 7, 3.5);
+      ctx.fill();
+      roundRectPath(ctx, 8, -32, 7, 15, 3);
+      ctx.fill();
+    }
+
+    // Augen (wütend schräg beim Hinterherrennen)
+    ctx.fillStyle = "#1b2432";
+    ctx.beginPath();
+    ctx.arc(-5, -47, 2.2, 0, Math.PI * 2);
+    ctx.arc(5, -47, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (isAngry) {
+      ctx.strokeStyle = "#b81422";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-9, -52);
+      ctx.lineTo(-1, -49);
+      ctx.moveTo(9, -52);
+      ctx.lineTo(1, -49);
+      ctx.stroke();
+    }
+
+    // Karottennase
+    ctx.fillStyle = "#ff7b29";
+    ctx.beginPath();
+    ctx.moveTo(0, -44);
+    ctx.lineTo(12, -41.5);
+    ctx.lineTo(0, -39);
+    ctx.closePath();
+    ctx.fill();
+
+    // Zylinder (außer wenn gerade vom Auto umgefahren)
+    if (!isKnocked) {
+      const hatLift = isDancing ? Math.abs(Math.sin(state.time * 9)) * 13 : 0;
+      ctx.fillStyle = "#1d232c";
+      ctx.fillRect(-14, -59 - hatLift, 28, 4.5);
+      ctx.fillRect(-9, -73 - hatLift, 18, 14);
+    }
+
+    ctx.restore();
+  }
+
+  function drawWinterCar() {
+    const c = state.carEvent;
+    if (!c.active) return;
+
+    ctx.save();
+    ctx.translate(c.x, groundY - 4 * unit);
+    ctx.scale(unit, unit);
+
+    // Räder
+    ctx.fillStyle = "#15181e";
+    ctx.beginPath();
+    ctx.arc(-22, -6, 7.5, 0, Math.PI * 2);
+    ctx.arc(22, -6, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rotes Winter-Auto mit Schneehäubchen auf dem Dach
+    ctx.fillStyle = "#d92234";
+    roundRectPath(ctx, -38, -22, 76, 15, 5);
+    ctx.fill();
+    roundRectPath(ctx, -22, -35, 42, 15, 6);
+    ctx.fill();
+
+    // Fenster
+    ctx.fillStyle = "#b8e6ff";
+    roundRectPath(ctx, -17, -32, 15, 9, 2);
+    ctx.fill();
+    roundRectPath(ctx, 2, -32, 14, 9, 2);
+    ctx.fill();
+
+    // Schneehaube auf dem Autodach
+    ctx.fillStyle = "#f4f9ff";
+    roundRectPath(ctx, -20, -38, 38, 5, 2.5);
+    ctx.fill();
+
+    // Scheinwerferlicht vorne rechts
+    ctx.fillStyle = "#fff199";
+    ctx.beginPath();
+    ctx.arc(37, -14, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
   }
 
   function drawDynamicBackgroundOverlays() {
@@ -1079,7 +1253,7 @@
       ctx.restore();
     }
 
-    // 2. Sternschnuppe am Himmel
+    // 2. Sternschnuppe
     if (state.bgEvent.activeId === "shootingStar") {
       const t = state.bgEvent.elapsed / state.bgEvent.duration;
       const sx = viewW * (0.15 + t * 0.72);
@@ -1112,7 +1286,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Zwei kreisende Wintertauben über dem Kirchturm
       for (let d = 0; d < 2; d++) {
         const ang = state.time * 3.5 + d * Math.PI;
         const dx = viewW * 0.50 + Math.cos(ang) * 44 * unit;
@@ -1127,38 +1300,7 @@
       }
     }
 
-    // 4. Schneemann auf dem Kirchplatz (mit Breakdance & fliegendem Zylinder)
-    const dancing = state.bgEvent.activeId === "snowman";
-    const hop = dancing ? Math.abs(Math.sin(state.bgEvent.elapsed * 9)) * 11 * unit : 0;
-    const tilt = dancing ? Math.sin(state.bgEvent.elapsed * 9) * 0.2 : 0;
-    ctx.save();
-    ctx.translate(viewW * 0.30, groundY - 6 * unit - hop);
-    ctx.rotate(tilt);
-    ctx.scale(0.70 * unit, 0.70 * unit);
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.arc(0, -16, 17, 0, Math.PI * 2);
-    ctx.arc(0, -40, 12, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#1b2432";
-    ctx.beginPath();
-    ctx.arc(-4, -42, 1.8, 0, Math.PI * 2);
-    ctx.arc(4, -42, 1.8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#ff7b29";
-    ctx.beginPath();
-    ctx.moveTo(0, -39);
-    ctx.lineTo(10, -37);
-    ctx.lineTo(0, -35);
-    ctx.closePath();
-    ctx.fill();
-    const hatLift = dancing ? Math.abs(Math.sin(state.bgEvent.elapsed * 9)) * 14 : 0;
-    ctx.fillStyle = "#1d232c";
-    ctx.fillRect(-13, -53 - hatLift, 26, 4);
-    ctx.fillRect(-8, -66 - hatLift, 16, 13);
-    ctx.restore();
-
-    // 5. Schneeball-Treffer am Ortsschild Kaldenkirchen
+    // 4. Schneeball-Treffer am Ortsschild
     if (state.bgEvent.activeId === "snowballSign") {
       ctx.save();
       ctx.translate(viewW * 0.85, groundY - 6 * unit);
@@ -1171,7 +1313,7 @@
       ctx.restore();
     }
 
-    // 6. Purzelnder Wichtel am Weihnachtsbaum
+    // 5. Hopsender Wichtel am Weihnachtsbaum
     if (state.bgEvent.activeId === "elf") {
       const eHop = Math.abs(Math.sin(state.bgEvent.elapsed * 6)) * 16 * unit;
       ctx.save();
@@ -1194,7 +1336,7 @@
       ctx.restore();
     }
 
-    // 7. Glühwein-Spaziergänger mit Dackel
+    // 6. Glühwein-Spaziergänger mit Dackel
     if (state.bgEvent.activeId === "gluhwein") {
       const prog = state.bgEvent.elapsed / state.bgEvent.duration;
       const wx = viewW * 0.92 - prog * (viewW * 0.56);
@@ -1219,17 +1361,21 @@
       ctx.restore();
     }
 
-    // 8. Dampfender Duft über der Bäckerei
+    // 7. Dampf über der Bäckerei
     if (state.bgEvent.activeId === "catWindow") {
       for (let s = 0; s < 3; s++) {
         const sy = groundY - (75 + s * 11 + ((state.bgEvent.elapsed * 20) % 14)) * unit;
-        const sx = viewW * (0.09 + s * 0.025) + Math.sin(state.time * 4 + s) * 3 * unit;
+        const sx = viewW * (0.08 + s * 0.025) + Math.sin(state.time * 4 + s) * 3 * unit;
         ctx.fillStyle = "rgba(255, 250, 235, 0.55)";
         ctx.beginPath();
         ctx.arc(sx, sy, 3.5 * unit, 0, Math.PI * 2);
         ctx.fill();
       }
     }
+
+    // Schneemann & rotes Winter-Auto im Hintergrund
+    drawSnowman();
+    drawWinterCar();
   }
 
   // --- Hauptfigur Eulenbaby ---
@@ -1381,7 +1527,7 @@
     c.restore();
   }
 
-  // --- Kleines flauschiges Eulenbaby (stößt regelmäßig mit Geschenken zusammen & sieht Sterne) ---
+  // --- Kleines flauschiges Eulenbaby ---
   function drawFluffyBabyOwl() {
     const owl = state.babyOwl;
     const flap = Math.sin(owl.wingPhase) * 0.48;
@@ -1468,7 +1614,7 @@
     ctx.restore();
   }
 
-  // --- Weihnachtsmann mit Schlitten ---
+  // --- Weihnachtsmann mit Schlitten & zwei Rentieren ---
   function drawSantaSleigh() {
     const s = state.santa;
     if (!s.active) return;
@@ -1547,7 +1693,7 @@
     ctx.restore();
   }
 
-  // --- Roland Kaiser mit echter Sprechblase über ihm ---
+  // --- Roland Kaiser mit Sprechblase ---
   function drawRolandKaiser() {
     const r = state.roland;
     if (!r.active) return;
@@ -1558,14 +1704,12 @@
     ctx.translate(r.x, r.y);
     ctx.scale(unit, unit);
 
-    // Beine & Lackschuhe
     ctx.fillStyle = "#141820";
     ctx.fillRect(-10, -26, 7, 26);
     ctx.fillRect(3, -26, 7, 26);
     ctx.fillRect(-12, -5, 10, 5);
     ctx.fillRect(2, -5, 10, 5);
 
-    // Schwarzer Anzug & roter Schal
     ctx.fillStyle = "#161a24";
     roundRectPath(ctx, -15, -56, 30, 32, 6);
     ctx.fill();
@@ -1582,7 +1726,6 @@
     roundRectPath(ctx, -11, -55, 22, 6, 3);
     ctx.fill();
 
-    // Kopf & silbergraue Föhnfrisur
     ctx.fillStyle = "#f2c6a7";
     ctx.beginPath();
     ctx.arc(0, -67, 10.5, 0, Math.PI * 2);
@@ -1592,7 +1735,6 @@
     roundRectPath(ctx, -11.5, -79, 23, 9, 5);
     ctx.fill();
 
-    // Mikrofon
     ctx.strokeStyle = "#222";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -1606,7 +1748,6 @@
 
     ctx.restore();
 
-    // Echte Sprechblase direkt über Roland Kaiser beim Singen
     if (r.phase === "sing") {
       ctx.save();
       const bw = Math.min(viewW - 24, 245 * unit);
@@ -1615,7 +1756,6 @@
       const by = r.y - 166 * unit;
       const tailX = Math.max(bx + 18 * unit, Math.min(bx + bw - 18 * unit, r.x + 8 * unit));
 
-      // Schatten & Blase
       ctx.fillStyle = "rgba(255, 255, 255, 0.97)";
       ctx.strokeStyle = "#d92b4b";
       ctx.lineWidth = 2.2 * unit;
@@ -1623,7 +1763,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Sprechblasen-Spitze zu Roland Kaiser
       ctx.beginPath();
       ctx.moveTo(tailX - 7 * unit, by + bh - 1);
       ctx.lineTo(tailX, by + bh + 12 * unit);
@@ -1632,7 +1771,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Text in der Sprechblase
       ctx.fillStyle = "#b8142c";
       ctx.font = `bold ${Math.round(11.5 * unit)}px sans-serif`;
       ctx.textAlign = "center";
@@ -1646,7 +1784,7 @@
     }
   }
 
-  // --- Schneeball-Werfer exakt nach Bildvorlage (alle 10 Sekunden) ---
+  // --- Schneeball-Werfer (etwa alle 10 Sekunden) ---
   function drawPrankster() {
     const p = state.prankster;
     if (!p.active) return;
@@ -1658,36 +1796,31 @@
     ctx.translate(p.x, p.y);
     ctx.scale(unit, unit);
 
-    // Nackte Barfuß-Füße mit Zehen im Schnee (wie Bildvorlage)
     ctx.fillStyle = "#f0be9d";
     roundRectPath(ctx, -12, -5.5 + step * 0.5, 10, 5.5, 2.8);
     ctx.fill();
     roundRectPath(ctx, 2, -5.5 - step * 0.5, 10, 5.5, 2.8);
     ctx.fill();
 
-    // Schwarze Jogginghose mit Bündchen
     ctx.fillStyle = "#181a20";
     roundRectPath(ctx, -10.5, -24, 8.5, 19, 3);
     ctx.fill();
     roundRectPath(ctx, 2, -24, 8.5, 19, 3);
     ctx.fill();
 
-    // Schwarzer Kapuzen-Zip-Hoodie mit Kapuze im Nacken & Kängurutasche
     ctx.fillStyle = "#14161b";
     roundRectPath(ctx, -15, -52, 16, 12, 6);
     ctx.fill();
 
     ctx.fillStyle = "#1e2027";
-    roundRectPath(c_or_ctx(ctx), -15.5, -49, 31, 27, 7);
+    roundRectPath(ctx, -15.5, -49, 31, 27, 7);
     ctx.fill();
 
-    // Kängurutasche
     ctx.strokeStyle = "#111318";
     ctx.lineWidth = 1.2;
     roundRectPath(ctx, -10, -35, 20, 10, 3);
     ctx.stroke();
 
-    // Silberner Reißverschluss mittig
     ctx.strokeStyle = "#b5bec9";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -1695,7 +1828,6 @@
     ctx.lineTo(0, -23);
     ctx.stroke();
 
-    // Ärmel & kleine Hände
     const armLift = p.phase === "throw" ? -9 : Math.sin(state.time * 14) * 3;
     ctx.fillStyle = "#1e2027";
     roundRectPath(ctx, -20, -45 + armLift, 6, 15, 3);
@@ -1708,42 +1840,35 @@
     ctx.arc(17, -30 - armLift * 0.4, 3.2, 0, Math.PI * 2);
     ctx.fill();
 
-    // Großer 3D-Chibi-Kopf (leicht nach oben/links geneigt wie im Foto)
     ctx.save();
     ctx.translate(0, -68);
     ctx.rotate(-0.08);
 
-    // Ohr rechts
     ctx.fillStyle = "#e6b08e";
     ctx.beginPath();
     ctx.ellipse(15.5, 1, 3.8, 5.5, 0.15, 0, Math.PI * 2);
     ctx.fill();
 
-    // Gesicht
     ctx.fillStyle = "#f4c5a6";
     ctx.beginPath();
     ctx.ellipse(0, 0, 16.5, 17.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Graumelierte Schläfen & dichter grauer Vollbart / Schnurrbart
     ctx.fillStyle = "#9da4ae";
     ctx.beginPath();
     ctx.arc(0, 2, 16.3, 0.05 * Math.PI, 0.95 * Math.PI);
     ctx.fill();
-    // Kinn-Freischnitt unter Unterlippe für realistischen Vollbart-Look
     ctx.fillStyle = "#f4c5a6";
     ctx.beginPath();
     ctx.ellipse(-1, 4, 10, 7.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Schnurrbart & Kinnbart-Rahmen
     ctx.strokeStyle = "#b8bfc9";
     ctx.lineWidth = 3.2;
     ctx.beginPath();
     ctx.arc(-1, 5.5, 8.2, 1.12 * Math.PI, 1.88 * Math.PI);
     ctx.stroke();
 
-    // Strahlend blaue Augen & freundliche Augenbrauen
     for (const ex of [-6.5, 3.5]) {
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
@@ -1758,7 +1883,6 @@
       ctx.arc(ex - 0.5, -4.8, 0.8, 0, Math.PI * 2);
       ctx.fill();
 
-      // Brauen
       ctx.strokeStyle = "#4c433d";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -1767,13 +1891,11 @@
       ctx.stroke();
     }
 
-    // Nase
     ctx.fillStyle = "#e3ad8b";
     ctx.beginPath();
     ctx.arc(-1.8, -0.5, 2.4, 0, Math.PI * 2);
     ctx.fill();
 
-    // Breites Lachen mit weißen Zähnen (wie Bildvorlage)
     ctx.fillStyle = "#8c1d2b";
     ctx.beginPath();
     ctx.arc(-1, 4.2, laughing ? 7.2 : 6.0, 0.05 * Math.PI, 0.95 * Math.PI);
@@ -1784,13 +1906,11 @@
     roundRectPath(ctx, -6.5, 4.3, 11, 2.7, 1.2);
     ctx.fill();
 
-    // Schwarze Baseball-Cap (Krone + geschwungener Schirm nach links)
     ctx.fillStyle = "#181a20";
     ctx.beginPath();
     ctx.arc(0.5, -8.5, 16.2, Math.PI, 0);
     ctx.fill();
 
-    // Cap-Schirm nach links
     ctx.fillStyle = "#22252e";
     ctx.beginPath();
     ctx.moveTo(-22, -8.5);
@@ -1803,15 +1923,14 @@
     ctx.restore();
   }
 
-  function c_or_ctx(c) { return c; }
-
   // --- Sammelobjekte ---
   function spawnItem() {
     const roll = Math.random();
-    const kind = roll < 0.78 ? "gift" : roll < 0.91 ? "candy" : "star";
+    const kind = roll < 0.76 ? "gift" : roll < 0.89 ? "candy" : "star";
     const margin = 36 * unit;
     const x = margin + Math.random() * Math.max(40, viewW - margin * 2);
     const speedBoost = 1 + Math.min(0.85, state.caughtGifts * 0.015);
+    const points = kind === "gift" ? 10 : kind === "candy" ? 15 : 20;
     state.items.push({
       kind,
       x,
@@ -1821,7 +1940,7 @@
       rot: (Math.random() - 0.5) * 0.3,
       vRot: (Math.random() - 0.5) * 2.2,
       r: 17 * unit,
-      points: kind === "gift" ? 10 : kind === "candy" ? 15 : 20,
+      points,
       deflected: false
     });
   }
@@ -1894,9 +2013,74 @@
       if (sf.x > viewW + 10) sf.x = -10;
     }
 
+    // Schneemann-Zustände (Verfolgungsjagd hinter Schneeball-Werfer oder Umfahren durch rotes Auto)
+    const sm = state.snowman;
+    if (sm.mode === "chase") {
+      const targetX = state.prankster.active ? state.prankster.x - 16 * unit : viewW + 60 * unit;
+      const dir = targetX >= sm.x ? 1 : -1;
+      sm.vx = dir * 195 * unit;
+      sm.x += sm.vx * dt;
+      if (sm.x > viewW + 70 * unit || (!state.prankster.active && Math.abs(sm.x - viewW * sm.xRatio) < 8 * unit)) {
+        sm.mode = "recover";
+        sm.x = viewW * sm.xRatio;
+        sm.tilt = -0.35;
+        sm.timer = 1.4;
+      }
+    } else if (sm.mode === "knocked") {
+      sm.x += sm.vx * dt;
+      sm.tilt = Math.min(Math.PI * 0.45, sm.tilt + dt * 3.8);
+      sm.timer -= dt;
+      if (sm.timer <= 0) {
+        sm.mode = "recover";
+        sm.vx = 0;
+        sm.timer = 1.2;
+      }
+    } else if (sm.mode === "recover") {
+      sm.tilt *= Math.pow(0.02, dt);
+      sm.timer -= dt;
+      if (sm.timer <= 0) {
+        sm.mode = "idle";
+        sm.tilt = 0;
+        sm.x = viewW * sm.xRatio;
+      }
+    }
+
+    // Rotes Winter-Auto fährt durchs Bild und fährt den Schneemann um
+    const car = state.carEvent;
+    if (state.mode === "playing") {
+      if (!car.active) {
+        car.timer -= dt;
+        if (car.timer <= 0) {
+          car.active = true;
+          car.x = -65 * unit;
+          car.vx = 235 * unit;
+          car.hitSnowman = false;
+        }
+      } else {
+        car.x += car.vx * dt;
+        if (!car.hitSnowman && Math.abs(car.x - sm.x) < 34 * unit) {
+          car.hitSnowman = true;
+          sm.mode = "knocked";
+          sm.vx = 135 * unit;
+          sm.tilt = 0.45;
+          sm.timer = 2.1;
+          addParticles(sm.x, groundY - 26 * unit, 14, ["#ffffff", "#d8eeff", "#ff7b29"]);
+          addPopup("🚗 Bums! Schneemann umgefahren!", sm.x, groundY - 82 * unit, "#ffd466");
+          playTone(170, 0.22, 0.06, "sawtooth", 85);
+        }
+        if (car.x > viewW + 90 * unit) {
+          car.active = false;
+          car.timer = 15.0 + Math.random() * 5.0;
+        }
+      }
+    }
+
     if (state.bgEvent.activeId) {
       state.bgEvent.elapsed += dt;
       if (state.bgEvent.elapsed >= state.bgEvent.duration) {
+        if (state.bgEvent.activeId === "dance" && state.snowman.mode === "dance") {
+          state.snowman.mode = "idle";
+        }
         state.bgEvent.activeId = null;
         state.bgEvent.timer = 3.2 + Math.random() * 2.5;
       }
@@ -1940,7 +2124,7 @@
     p.x = Math.max(34 * unit, Math.min(viewW - 34 * unit, p.x + p.vx * dt));
     p.walkPhase = Math.abs(p.vx) > 12 * unit ? p.walkPhase + dt * (p.distractedTimer > 0 ? 7 : 13) : 0;
 
-    // Kleines fliegendes Eulenbaby (steuert aktiv auf nahe Geschenke zu, um manchmal zusammenzustoßen)
+    // Kleines fliegendes Eulenbaby
     const owl = state.babyOwl;
     owl.phase += dt * 2.4;
     owl.wingPhase += dt * 16;
@@ -1948,7 +2132,6 @@
     if (owl.dizzyTimer > 0) owl.dizzyTimer -= dt;
 
     if (owl.bonkCooldown <= 0 && owl.dizzyTimer <= 0) {
-      // Suche ein fallendes Geschenk in Flughöhe
       let targetGift = null;
       let bestDist = 9999;
       for (const it of state.items) {
@@ -1988,10 +2171,10 @@
         rot: 0,
         vRot: 3,
         r: 15 * unit,
-        points: 15,
+        points: 20,
         deflected: false
       });
-      addPopup("🦉 +15", owl.x, owl.y - 20 * unit, "#fff099");
+      addPopup("🦉 +20", owl.x, owl.y - 20 * unit, "#fff099");
     }
 
     // Weihnachtsmann mit Schlitten
@@ -2083,7 +2266,7 @@
       }
     }
 
-    // Schneeball-Werfer aus Bildvorlage exakt alle 10 Sekunden
+    // Schneeball-Werfer (etwa alle 10 Sekunden) -> wirft Schneeball, lacht, rennt weg, Schneemann rennt wütend hinterher
     const pr = state.prankster;
     if (!pr.active) {
       pr.timer -= dt;
@@ -2125,12 +2308,19 @@
           addPopup("😂 HAHAHA!", pr.x, pr.y - 94 * unit, "#ffffff");
         }
       } else if (pr.phase === "laugh") {
-        if (pr.timerInPhase >= 0.75) pr.phase = "exit";
+        if (pr.timerInPhase >= 0.7) {
+          pr.phase = "exit";
+          // Schneemann wird wütend und rennt hinterher, wenn er nicht gerade umgefahren wurde
+          if (sm.mode !== "knocked") {
+            sm.mode = "chase";
+            addPopup("😠 Ey, mein Schneeball!", sm.x, groundY - 94 * unit, "#ff8b94");
+          }
+        }
       } else if (pr.phase === "exit") {
         pr.x += 195 * dt * unit;
         if (pr.x > viewW + 65 * unit) {
           pr.active = false;
-          pr.timer = 10.0; // Exakt alle 10 Sekunden
+          pr.timer = 10.0;
         }
       }
     }
@@ -2175,7 +2365,6 @@
         it.vx = -Math.abs(it.vx);
       }
 
-      // Zusammenstoß kleines fliegendes Eulenbaby mit Geschenk
       if (
         !it.deflected &&
         owl.bonkCooldown <= 0 &&
@@ -2343,3 +2532,4 @@
 </script>
 </body>
 </html>
+```
