@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -9,7 +9,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Eulenbaby &amp; der Geschenke-Regen – Kaldenkirchen</title>
 <style>
-  /* CSS-Variablen für sichere Displayränder (Notch / Home-Leiste) */
   :root {
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-right: env(safe-area-inset-right, 0px);
@@ -309,10 +308,8 @@
 </head>
 <body>
 <div id="game-wrap">
-  <!-- Haupt-Spielfläche -->
   <canvas id="gameCanvas"></canvas>
 
-  <!-- Obere Anzeigeleiste -->
   <div id="hud">
     <div class="hud-pill">⭐ <span id="scoreVal">0</span></div>
     <div class="hud-pill" id="livesVal">🎁🎁🎁</div>
@@ -323,13 +320,11 @@
     </div>
   </div>
 
-  <!-- Touch-Tasten für Links/Rechts auf Mobilgeräten -->
   <div id="touch-controls">
     <button type="button" class="thumb-btn" id="btnLeft" aria-label="Nach links">◀</button>
     <button type="button" class="thumb-btn" id="btnRight" aria-label="Nach rechts">▶</button>
   </div>
 
-  <!-- Startmenü -->
   <div id="startOverlay" class="overlay">
     <div class="avatar-ring">
       <canvas id="avatarCanvas" width="240" height="240"></canvas>
@@ -351,14 +346,12 @@
     <button type="button" class="primary-btn" id="startBtn">Jetzt spielen</button>
   </div>
 
-  <!-- Pausenmenü -->
   <div id="pauseOverlay" class="overlay hidden">
     <h1>Pause</h1>
     <p class="subtitle">Kurze Verschnaufpause auf dem Kirchplatz von Kaldenkirchen.</p>
     <button type="button" class="primary-btn" id="resumeBtn">Weiterspielen</button>
   </div>
 
-  <!-- Game-Over-Bildschirm mit Top-10-Namenseingabe -->
   <div id="gameOverOverlay" class="overlay hidden">
     <h1>3 Geschenke verpasst!</h1>
     <div class="stats-box" id="finalStats"></div>
@@ -384,12 +377,13 @@
 (() => {
   "use strict";
 
+  // DOM-Referenzen für Canvas, Overlays, HUD und Highscore-Eingabe
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d", { alpha: false });
   const avatarCanvas = document.getElementById("avatarCanvas");
   const avatarCtx = avatarCanvas.getContext("2d");
 
-  // Offscreen-Cache für die statische Ortskulisse von Kaldenkirchen
+  // Offscreen-Cache für den statischen Ortskern von Kaldenkirchen
   const bgCache = document.createElement("canvas");
   const bgCtx = bgCache.getContext("2d", { alpha: false });
 
@@ -408,12 +402,11 @@
   const startHighscoreList = document.getElementById("startHighscoreList");
   const endHighscoreList = document.getElementById("endHighscoreList");
 
-  // Stellt sichere positive Radien für Canvas-Zeichenoperationen bereit
+  // Sichere Radius- und Pfad-Hilfsfunktionen für Canvas-Zeichnungen
   function rSafe(v, minVal = 0.5) {
     return Number.isFinite(v) ? Math.max(minVal, v) : minVal;
   }
 
-  // Erzeugt einen Pfad mit abgerundeten Ecken
   function roundRectPath(c, x, y, w, h, r) {
     const rad = Math.max(0, Math.min(r, Math.abs(w) * 0.5, Math.abs(h) * 0.5));
     c.beginPath();
@@ -429,13 +422,12 @@
     c.closePath();
   }
 
-  // --- Top-10 Highscore Verwaltung (max. 4 Zeichen) ---
+  // --- Top-10 Highscore-Verwaltung (max. 4 Zeichen) ---
   const TOP10_KEY = "eulenbaby_kaldenkirchen_top10_v1";
   const LEGACY_HS_KEY = "eulenbaby_kaldenkirchen_hs_v4";
   let lastSavedId = null;
   let pendingScore = 0;
 
-  // Bereinigt Spielernamen auf maximal 4 Zeichen
   function sanitizeName(raw) {
     const cleaned = String(raw || "")
       .toUpperCase()
@@ -444,7 +436,6 @@
     return cleaned || "EULE";
   }
 
-  // Lädt die gespeicherte Top-10-Liste aus localStorage
   function loadTop10() {
     try {
       const raw = localStorage.getItem(TOP10_KEY);
@@ -472,7 +463,6 @@
 
   let top10 = loadTop10();
 
-  // Speichert die sortierte Top-10-Liste
   function saveTop10() {
     top10 = top10
       .slice()
@@ -485,14 +475,12 @@
     } catch (_) {}
   }
 
-  // Prüft, ob eine Punktzahl für die Top 10 ausreicht
   function qualifiesForTop10(score) {
     if (score <= 0) return false;
     if (top10.length < 10) return true;
     return score > top10[top10.length - 1].score;
   }
 
-  // Rendert eine Highscore-Liste in das Ziel-Element
   function renderHighscoreList(targetUl) {
     targetUl.innerHTML = "";
     if (top10.length === 0) {
@@ -514,7 +502,6 @@
     });
   }
 
-  // Aktualisiert alle Highscore-Anzeigen im UI
   function refreshAllHighscoreViews() {
     const best = top10.length > 0 ? top10[0].score : 0;
     highEl.textContent = String(best);
@@ -529,7 +516,6 @@
     }
   });
 
-  // Trägt den neuen Namen in die Top 10 ein
   function commitHighscoreName() {
     if (pendingScore <= 0) return;
     const chosenName = sanitizeName(playerNameInput.value);
@@ -550,7 +536,7 @@
     }
   });
 
-  // --- Web-Audio mit Stimmenbegrenzung & Weihnachtsmelodie ---
+  // --- Leichtgewichtiges Web-Audio mit Stimmenlimit & Weihnachtsmelodie ---
   let audioCtx = null;
   let soundEnabled = true;
   let activeVoices = 0;
@@ -567,7 +553,6 @@
     [783.99, 0.36], [783.99, 0.36], [698.46, 0.36], [587.33, 0.36], [523.25, 0.96]
   ];
 
-  // Initialisiert oder reaktiviert den AudioContext bei Nutzerinteraktion
   function ensureAudio() {
     if (!soundEnabled) return null;
     try {
@@ -584,7 +569,6 @@
     }
   }
 
-  // Spielt einen kurzen synthetischen Soundeffekt ab
   function playTone(freq, duration, volume = 0.045, type = "sine", slideTo = null) {
     if (!soundEnabled || activeVoices >= MAX_VOICES) return;
     const ac = ensureAudio();
@@ -613,7 +597,6 @@
     }
   }
 
-  // Taktet die Hintergrund-Weihnachtsmelodie während des Spielens
   function tickChristmasMusic(dt) {
     if (!soundEnabled || state.mode !== "playing") return;
     musicTimer -= dt;
@@ -688,10 +671,12 @@
       timerInPhase: 0,
       thrown: false,
       chasedBySnowman: false,
-      photobombTimer: 15.0,
-      photobombActive: false,
-      photobombElapsed: 0,
-      photobombDuration: 0.78
+      missPhotobombActive: false,
+      missPhotobombElapsed: 0,
+      missPhotobombDuration: 0.85,
+      gameOverSeqActive: false,
+      gameOverSeqElapsed: 0,
+      gameOverSeqDuration: 5.0
     },
     snowman: {
       xRatio: 0.28,
@@ -758,7 +743,6 @@
     }
   ];
 
-  // Erstellt die Schneeflocken für den Hintergrund-Schneefall
   function initSnowflakes() {
     state.snowflakes = [];
     for (let i = 0; i < 42; i++) {
@@ -1021,7 +1005,6 @@
     c.restore();
   }
 
-  // Zeichnet die unbewegliche Kulisse einmalig in bgCache
   function rebuildStaticBackground() {
     bgCache.width = Math.round(viewW * dpr);
     bgCache.height = Math.round(viewH * dpr);
@@ -1068,7 +1051,6 @@
     bgCtx.fill();
   }
 
-  // Passt Canvas-Größe, DPR und Spielfeld-Skalierung an das aktuelle Viewport-Format an
   function resize() {
     const wrap = document.getElementById("game-wrap");
     const rect = wrap.getBoundingClientRect();
@@ -1092,7 +1074,6 @@
     rebuildStaticBackground();
   }
 
-  // Aktualisiert Punkte, verbleibende Geschenke und Highscore im HUD
   function updateHud() {
     scoreEl.textContent = String(state.score);
     const best = top10.length > 0 ? Math.max(top10[0].score, state.score) : state.score;
@@ -1101,7 +1082,6 @@
     livesEl.textContent = "🎁".repeat(remaining) || "💔";
   }
 
-  // Fügt ein aufsteigendes Punkte- oder Status-Popup hinzu
   function addPopup(text, x, y, color = "#fff4a3") {
     if (state.popups.length > 14) state.popups.shift();
     state.popups.push({
@@ -1115,7 +1095,6 @@
     });
   }
 
-  // Erzeugt Partikel bei Treffern, Stößen oder verpassten Paketen
   function addParticles(x, y, count, colors) {
     for (let i = 0; i < count; i++) {
       if (state.particles.length > 48) state.particles.shift();
@@ -1134,7 +1113,6 @@
     }
   }
 
-  // Startet eine neue Spielrunde und setzt alle Timer/Figuren zurück
   function startGame() {
     ensureAudio();
     state.mode = "playing";
@@ -1171,9 +1149,10 @@
     state.prankster.timer = 10.0;
     state.prankster.active = false;
     state.prankster.chasedBySnowman = false;
-    state.prankster.photobombTimer = 15.0;
-    state.prankster.photobombActive = false;
-    state.prankster.photobombElapsed = 0;
+    state.prankster.missPhotobombActive = false;
+    state.prankster.missPhotobombElapsed = 0;
+    state.prankster.gameOverSeqActive = false;
+    state.prankster.gameOverSeqElapsed = 0;
 
     state.snowman.knockedTimer = 0;
     state.snowman.knockAngle = 0;
@@ -1194,9 +1173,7 @@
     updateHud();
   }
 
-  // Beendet die Runde nach 3 verpassten Geschenken
-  function triggerGameOver() {
-    state.mode = "gameover";
+  function showGameOverOverlay() {
     const isTop10 = qualifiesForTop10(state.score);
     if (isTop10) {
       pendingScore = state.score;
@@ -1219,7 +1196,16 @@
     }
   }
 
-  // Schaltet zwischen Spiel und Pause um
+  // Startet die 5-Sekunden-Spottsequenz nach dem 3. verpassten Geschenk
+  function triggerGameOver() {
+    state.mode = "gameover_seq";
+    state.prankster.missPhotobombActive = false;
+    state.prankster.gameOverSeqActive = true;
+    state.prankster.gameOverSeqElapsed = 0;
+    state.prankster.gameOverSeqDuration = 5.0;
+    playTone(392.0, 0.14, 0.05, "sawtooth", 293.66);
+  }
+
   function togglePause() {
     if (state.mode === "playing") {
       state.mode = "paused";
@@ -1230,7 +1216,7 @@
     }
   }
 
-  // --- Steuerung (Tastatur, Touch-Buttons und Canvas-Pointer) ---
+  // --- Steuerung (Tastatur, Touch-Buttons, Pointer) ---
   const keys = { left: false, right: false };
   let thumbLeft = false;
   let thumbRight = false;
@@ -1282,6 +1268,7 @@
     const px = getCanvasX(e.clientX);
     const py = getCanvasY(e.clientY);
 
+    // Direktes Antippen des kleinen Eulenbabys lässt einen Stern fallen
     if (Math.hypot(px - state.babyOwl.x, py - state.babyOwl.y) < 42 * unit) {
       state.items.push({
         kind: "star",
@@ -1325,7 +1312,7 @@
     if (soundEnabled) ensureAudio();
   });
 
-  // --- Lustige Hintergrund-Aktionen im Ortskern ---
+  // --- Hintergrundaktionen & Schneemann ---
   function triggerBgEvent() {
     const pool = ["carHitsSnowman", "bells", "snowballSign", "elf", "aurora", "gluhwein", "catWindow", "shootingStar"];
     const candidates = pool.filter((id) => id !== state.bgEvent.lastId);
@@ -1917,7 +1904,7 @@
     ctx.restore();
   }
 
-  // --- Roland Kaiser mit Sprechblase ---
+  // --- Roland Kaiser mit Liedern & Sprechblase ---
   function drawRolandKaiser() {
     const r = state.roland;
     if (!r.active) return;
@@ -2008,7 +1995,7 @@
     }
   }
 
-  // --- Schneeball-Werfer ---
+  // --- Schneeballwerfer, Nahaufnahme bei verpasstem Geschenk & 5s-Game-Over-Spottsequenz ---
   function drawPrankster() {
     const p = state.prankster;
     if (!p.active) return;
@@ -2147,33 +2134,27 @@
     ctx.restore();
   }
 
-  // Zeichnet den Nahaufnahme-Auftritt des Schneeballwerfers mit breitem Grinsen und herausgestreckter Zunge
-  function drawPranksterPhotobomb() {
-    const p = state.prankster;
-    if (!p.photobombActive) return;
-
-    const t = Math.min(1, Math.max(0, p.photobombElapsed / p.photobombDuration));
-    const popIn = Math.sin(Math.min(1, t * 2.3) * Math.PI * 0.5);
-    const slideOut = t > 0.72 ? (t - 0.72) / 0.28 : 0;
-    const scale = (0.35 + popIn * 1.05) * (1 - slideOut * 0.35);
-    const offsetY = slideOut * 140 * unit;
-    const tilt = Math.sin(t * Math.PI * 3) * 0.05;
+  function drawPranksterCloseFace(t, laughMode = false) {
+    const popIn = Math.sin(Math.min(1, t * 2.4) * Math.PI * 0.5);
+    const slideOut = !laughMode && t > 0.74 ? (t - 0.74) / 0.26 : 0;
+    const bounce = laughMode ? Math.abs(Math.sin(t * Math.PI * 5)) * 0.09 : 0;
+    const scale = (0.35 + popIn * 1.02 + bounce) * (1 - slideOut * 0.35);
+    const offsetY = slideOut * 140 * unit + (laughMode ? Math.sin(t * Math.PI * 5) * -10 * unit : 0);
+    const tilt = Math.sin(t * Math.PI * (laughMode ? 5 : 3)) * (laughMode ? 0.08 : 0.05);
 
     const minDim = Math.min(viewW, viewH);
-    const faceScale = Math.max(1.3, (minDim / 185) * scale);
+    const faceScale = Math.max(1.25, (minDim / 192) * scale);
 
     ctx.save();
-    ctx.translate(viewW * 0.5, viewH * 0.52 + offsetY);
+    ctx.translate(viewW * 0.5, viewH * (laughMode ? 0.42 : 0.52) + offsetY);
     ctx.rotate(tilt);
     ctx.scale(faceScale, faceScale);
 
-    // Leichter Schatten-Schimmer um das Gesicht für Tiefe
-    ctx.fillStyle = "rgba(5, 10, 22, 0.22)";
+    ctx.fillStyle = "rgba(5, 10, 22, 0.25)";
     ctx.beginPath();
     ctx.arc(0, 6, 98, 0, Math.PI * 2);
     ctx.fill();
 
-    // Kapuze / dunkles Haar im Hintergrund
     ctx.fillStyle = "#14161c";
     ctx.beginPath();
     ctx.arc(0, -18, 86, Math.PI * 0.92, Math.PI * 2.08);
@@ -2182,7 +2163,6 @@
     ctx.closePath();
     ctx.fill();
 
-    // Kragen der dunklen Jacke unten
     ctx.fillStyle = "#1d2028";
     roundRectPath(ctx, -96, 62, 192, 65, 26);
     ctx.fill();
@@ -2193,20 +2173,17 @@
     ctx.lineTo(0, 125);
     ctx.stroke();
 
-    // Große Ohren seitlich
     ctx.fillStyle = "#e6b08e";
     ctx.beginPath();
     ctx.ellipse(-76, 6, 16, 25, -0.14, 0, Math.PI * 2);
     ctx.ellipse(76, 6, 16, 25, 0.14, 0, Math.PI * 2);
     ctx.fill();
 
-    // Gesicht
     ctx.fillStyle = "#f5c7a8";
     ctx.beginPath();
     ctx.ellipse(0, 4, 72, 78, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Dreitagebart / Kinnpartie
     ctx.fillStyle = "#9da4ae";
     ctx.beginPath();
     ctx.arc(0, 10, 70, 0.08 * Math.PI, 0.92 * Math.PI);
@@ -2216,7 +2193,6 @@
     ctx.ellipse(0, 22, 46, 32, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Schnurrbart
     ctx.strokeStyle = "#c2c9d4";
     ctx.lineWidth = 11;
     ctx.lineCap = "round";
@@ -2224,7 +2200,6 @@
     ctx.arc(0, 26, 34, 1.13 * Math.PI, 1.87 * Math.PI);
     ctx.stroke();
 
-    // Freche Augen und hochgezogene Augenbrauen
     for (const dir of [-1, 1]) {
       const ex = dir * 26;
       const ey = -16;
@@ -2257,25 +2232,22 @@
       ctx.stroke();
     }
 
-    // Nase
     ctx.fillStyle = "#e3ad8b";
     ctx.beginPath();
     ctx.ellipse(0, 2, 11, 13, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Breites Grinsen
+    const mouthOpen = laughMode ? 36 + Math.sin(t * 34) * 5 : 31;
     ctx.fillStyle = "#7a1421";
     ctx.beginPath();
-    ctx.arc(0, 20, 31, 0.06 * Math.PI, 0.94 * Math.PI);
+    ctx.arc(0, 20, mouthOpen, 0.06 * Math.PI, 0.94 * Math.PI);
     ctx.closePath();
     ctx.fill();
 
-    // Obere Zahnreihe
     ctx.fillStyle = "#ffffff";
     roundRectPath(ctx, -23, 21, 46, 10, 4);
     ctx.fill();
 
-    // Frech herausgestreckte Zunge mit leichtem Wackeln
     const tongueWag = Math.sin(t * 28) * 3.5;
     ctx.fillStyle = "#ff5c77";
     ctx.beginPath();
@@ -2295,13 +2267,11 @@
     ctx.lineTo(tongueWag * 0.9, 53);
     ctx.stroke();
 
-    // Stirnband / Kappe oben
     ctx.fillStyle = "#181b22";
     ctx.beginPath();
     ctx.arc(0, -32, 72, Math.PI, 0);
     ctx.fill();
 
-    // Schirm nach links
     ctx.fillStyle = "#232732";
     ctx.beginPath();
     ctx.moveTo(-98, -32);
@@ -2313,7 +2283,71 @@
     ctx.restore();
   }
 
-  // --- Sammelobjekte ---
+  function drawPranksterPhotobomb() {
+    const p = state.prankster;
+    if (!p.missPhotobombActive) return;
+    const t = Math.min(1, Math.max(0, p.missPhotobombElapsed / p.missPhotobombDuration));
+    drawPranksterCloseFace(t, false);
+  }
+
+  function drawGameOverMockSeq() {
+    const p = state.prankster;
+    if (!p.gameOverSeqActive) return;
+
+    const elapsed = p.gameOverSeqElapsed;
+    const dur = p.gameOverSeqDuration;
+    const t = Math.min(1, Math.max(0, elapsed / dur));
+
+    ctx.save();
+    ctx.fillStyle = "rgba(5, 11, 24, 0.55)";
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    drawEulenbaby(ctx, viewW * 0.24, groundY + 6 * unit, 1.02 * unit, {
+      walkPhase: 0,
+      facing: 1,
+      snowballHit: false,
+      distracted: true
+    });
+
+    drawPranksterCloseFace(elapsed, true);
+
+    const laughPhrases = [
+      "😂 HAHAHA! Drei verpasst?!",
+      "😜 Zu langsam, kleine Eule!",
+      "🤣 Hahaha! Alle Geschenke weg!"
+    ];
+    const phraseIdx = Math.min(laughPhrases.length - 1, Math.floor((elapsed / dur) * laughPhrases.length));
+    const bw = Math.min(viewW - 28, 280 * unit);
+    const bh = 44 * unit;
+    const bx = (viewW - bw) * 0.5;
+    const by = Math.max(66 * unit, viewH * 0.11);
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.97)";
+    ctx.strokeStyle = "#e02438";
+    ctx.lineWidth = 2.4 * unit;
+    roundRectPath(ctx, bx, by, bw, bh, 14 * unit);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#b8142c";
+    ctx.font = `bold ${Math.round(13.5 * unit)}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText(laughPhrases[phraseIdx], bx + bw * 0.5, by + bh * 0.64);
+
+    const barW = Math.min(viewW - 60, 220 * unit);
+    const barX = (viewW - barW) * 0.5;
+    const barY = viewH - 42 * unit;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+    roundRectPath(ctx, barX, barY, barW, 8 * unit, 4 * unit);
+    ctx.fill();
+    ctx.fillStyle = "#ff5c77";
+    roundRectPath(ctx, barX, barY, barW * (1 - t), 8 * unit, 4 * unit);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // --- Fallende Sammelobjekte ---
   function spawnItem() {
     const roll = Math.random();
     const kind = roll < 0.78 ? "gift" : roll < 0.91 ? "candy" : "star";
@@ -2387,9 +2421,26 @@
     ctx.restore();
   }
 
-  // --- Spiel-Update pro Frame ---
+  // --- Spiellogik-Update ---
   function update(dt) {
     state.time += dt;
+
+    // 5-Sekunden-Spottsequenz nach dem 3. verpassten Geschenk
+    if (state.mode === "gameover_seq") {
+      const pr = state.prankster;
+      const prevStep = Math.floor(pr.gameOverSeqElapsed * 3.2);
+      pr.gameOverSeqElapsed += dt;
+      const nextStep = Math.floor(pr.gameOverSeqElapsed * 3.2);
+      if (nextStep !== prevStep) {
+        playTone(466.16, 0.08, 0.035, "triangle", 349.23);
+      }
+      if (pr.gameOverSeqElapsed >= pr.gameOverSeqDuration) {
+        pr.gameOverSeqActive = false;
+        state.mode = "gameover";
+        showGameOverOverlay();
+      }
+      return;
+    }
 
     for (const sf of state.snowflakes) {
       sf.y += sf.vy * dt * unit;
@@ -2665,25 +2716,6 @@
       }
     }
 
-    // Photobomb-Timer: Etwa alle 15 Sekunden grinst der Schneeballwerfer ganz nah ins Bild
-    if (!pr.photobombActive) {
-      pr.photobombTimer -= dt;
-      if (pr.photobombTimer <= 0) {
-        pr.photobombActive = true;
-        pr.photobombElapsed = 0;
-        pr.photobombDuration = 0.78;
-        pr.photobombTimer = 15.0;
-        addPopup("😜 Bääh!", viewW * 0.5, viewH * 0.24, "#ff9eb5");
-        playTone(523.25, 0.11, 0.045, "triangle", 783.99);
-      }
-    } else {
-      pr.photobombElapsed += dt;
-      if (pr.photobombElapsed >= pr.photobombDuration) {
-        pr.photobombActive = false;
-        pr.photobombElapsed = 0;
-      }
-    }
-
     if (sm.chasing) {
       sm.chaseTimer -= dt;
       if (sm.chaseTimer > 1.0) {
@@ -2781,6 +2813,12 @@
           if (state.missedGifts >= state.maxMissed) {
             triggerGameOver();
             return;
+          } else {
+            // Nahaufnahme des Schneeballwerfers nur bei verpasstem Geschenk
+            state.prankster.missPhotobombActive = true;
+            state.prankster.missPhotobombElapsed = 0;
+            state.prankster.missPhotobombDuration = 0.85;
+            playTone(523.25, 0.11, 0.045, "triangle", 783.99);
           }
         }
       }
@@ -2801,6 +2839,14 @@
       n.y += n.vy * dt;
       n.x += Math.sin(state.time * 6 + i) * 18 * dt * unit;
       if (n.life <= 0) state.notes.splice(i, 1);
+    }
+
+    if (state.prankster.missPhotobombActive) {
+      state.prankster.missPhotobombElapsed += dt;
+      if (state.prankster.missPhotobombElapsed >= state.prankster.missPhotobombDuration) {
+        state.prankster.missPhotobombActive = false;
+        state.prankster.missPhotobombElapsed = 0;
+      }
     }
 
     for (let i = state.popups.length - 1; i >= 0; i--) {
@@ -2875,9 +2921,10 @@
       ctx.fillText(pop.text, pop.x, pop.y);
       ctx.restore();
     }
+
+    drawGameOverMockSeq();
   }
 
-  // Zeichnet das Startmenü-Porträt des Eulenbabys
   function renderAvatar() {
     avatarCtx.clearRect(0, 0, 240, 240);
     const g = avatarCtx.createLinearGradient(0, 0, 240, 240);
